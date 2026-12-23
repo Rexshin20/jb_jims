@@ -9,6 +9,15 @@
   var D = window.SJIM_DATA;
   if (!D) { console.error('SJIM_DATA tidak ditemukan. Pastikan js/data.js dimuat.'); return; }
 
+  // Salinan data dari Admin Panel (mode browser lokal / preview) bila ada.
+  try {
+    var overrideRaw = window.localStorage.getItem('sjim_data_override');
+    if (overrideRaw) {
+      var overrideData = JSON.parse(overrideRaw);
+      if (overrideData && overrideData.config && Array.isArray(overrideData.products)) D = overrideData;
+    }
+  } catch (e) {}
+
   var CFG = D.config || {};
   var PRODUCTS = D.products || [];
   var CATEGORIES = D.categories || [];
